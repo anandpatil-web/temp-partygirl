@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona Editor — Party Girl</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar__l">
+    <b>Persona editor</b><span class="pill">Development only · not part of the experience</span>
+    <span class="persona">The Party Girl</span>
+  </div>
+  <div class="bar__r">
+    <label class="file">Import JSON<input type="file" id="import" accept="application/json" multiple></label>
+    <button id="export-hotspots">Export hotspots</button>
+    <button id="export-chapters">Export chapters</button>
+    <button id="export-products">Export products</button>
+    <button id="export-pacing">Export pacing</button>
+    <button id="save-draft" class="primary">Save draft</button>
+    <a id="preview" href="index.html?draft=1" target="_blank" rel="noopener">Preview draft ↗</a>
+    <button id="reset-draft" class="ghost">Discard draft</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="viewer">
+    <div class="viewer__top">
+      <div class="seg" role="radiogroup" aria-label="Preview aspect">
+        <button data-aspect="source" aria-pressed="true">Source 1920×860</button>
+        <button data-aspect="desktop">Desktop 16:9</button>
+        <button data-aspect="mobile">Mobile 9:19.5</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="show-text" checked> Narrative</label>
+      <label class="chk"><input type="checkbox" id="show-all"> All hotspots</label>
+      <span class="hint" id="mode-hint">Click the frame to place a keyframe for the selected hotspot · drag a marker to move it</span>
+    </div>
+    <div class="frame-wrap"><div class="frame" id="frame">
+      <video id="video" muted playsinline preload="auto"></video>
+      <div class="ov-text" id="ov-text"></div>
+      <div class="ov-hs" id="ov-hs"></div>
+    </div></div>
+    <div class="transport">
+      <button id="play" title="Play / pause (space)">Play</button>
+      <button id="back-1s" title="−1 s (shift+←)">−1s</button>
+      <button id="back-f" title="−1 frame (←)">◀ frame</button>
+      <button id="fwd-f" title="+1 frame (→)">frame ▶</button>
+      <button id="fwd-1s" title="+1 s (shift+→)">+1s</button>
+      <span class="time" id="time">0.00 s · f 0</span>
+      <label class="go">Go to <input type="number" id="goto" step="0.04" min="0" max="52"> s</label>
+    </div>
+    <div class="timeline" id="timeline" title="Click to seek">
+      <div class="tl-row tl-ch" id="tl-ch"></div>
+      <div class="tl-row tl-ln" id="tl-ln"></div>
+      <div class="tl-row tl-hs" id="tl-hs"></div>
+      <i class="playhead" id="playhead"></i>
+    </div>
+  </section>
+
+  <aside class="side">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="hotspots" aria-selected="true">Hotspots</button>
+      <button role="tab" data-tab="chapters">Chapters &amp; copy</button>
+      <button role="tab" data-tab="pacing">Scroll pacing</button>
+    </nav>
+    <div class="tab" id="tab-hotspots"></div>
+    <div class="tab" id="tab-chapters" hidden></div>
+    <div class="tab" id="tab-pacing" hidden></div>
+  </aside>
+</main>
+
+<script type="module" src="js/editor/editor.js"></script>
+</body>
+</html>

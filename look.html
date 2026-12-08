@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QWEEN — Shop her look · The Party Girl</title>
+<meta name="description" content="The Party Girl's four pieces, as she wears them. Made for the night.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/nnl5epd.css">
+<link rel="preload" as="image" href="media/look/hero.webp">
+<link rel="stylesheet" href="css/look.css">
+</head>
+<body>
+<main class="lk" id="look" data-state="hero">
+  <!-- the campaign frame we zoom into -->
+  <div class="lk-stage" aria-hidden="true">
+    <div class="lk-hero"><img src="media/look/hero.webp" alt="" decoding="async"></div>
+    <div class="lk-macros"></div>
+    <div class="lk-shade"></div>
+  </div>
+
+  <!-- chrome -->
+  <header class="lk-nav">
+    <a class="lk-mark" href="index.html" aria-label="QWEEN — back to the film"><img src="media/brand/qween-wordmark.webp" alt="QWEEN"></a>
+    <nav class="lk-links" aria-label="Site">
+      <a href="index.html">The film</a>
+      <a href="https://www.qween.com/collection/disco-diva" target="_blank" rel="noopener">Disco Diva</a>
+      <a href="https://www.qween.com" target="_blank" rel="noopener">qween.com</a>
+    </nav>
+  </header>
+
+  <!-- hero layer -->
+  <section class="lk-hero-ui" aria-labelledby="lk-title">
+    <div class="lk-intro">
+      <p class="lk-label">Persona 01 — The Party Girl</p>
+      <p class="lk-lede">She arrives when the party is ready for her. Four pieces, made to be noticed — as she wears them.</p>
+    </div>
+
+    <h1 class="lk-title" id="lk-title"><span><b class="cap">M</b>ade for the night.</span><span><b class="cap">W</b>orn by her.</span></h1>
+    <div class="lk-notes">
+      <p>Rose gold, ruby ombré and diamond — the edit from the campaign film, piece by piece.</p>
+      <p>Tap a piece to see it as she wears it.</p>
+    </div>
+
+    <div class="lk-feature">
+      <p class="lk-feature__label"><span class="lk-feature__cat"></span><span class="lk-feature__name"></span></p>
+      <button type="button" class="lk-card" aria-describedby="lk-card-hint">
+        <span class="lk-card__img"><img alt="" decoding="async"></span>
+      </button>
+      <p class="lk-price"></p>
+      <div class="lk-feature__nav">
+        <button type="button" class="lk-arrow" data-dir="-1" aria-label="Previous piece">←</button>
+        <span class="lk-count"></span>
+        <button type="button" class="lk-arrow" data-dir="1" aria-label="Next piece">→</button>
+      </div>
+      <span class="sr-only" id="lk-card-hint">Opens the piece as she wears it</span>
+    </div>
+  </section>
+
+  <!-- detail layer -->
+  <aside class="lk-panel" aria-labelledby="lk-p-name" aria-hidden="true">
+    <canvas class="lk-panel__shimmer" aria-hidden="true"></canvas>
+    <div class="lk-panel__inner">
+      <button type="button" class="lk-back">← Back to the look</button>
+      <div class="lk-panel__body">
+        <p class="lk-p-eyebrow"></p>
+        <h2 class="lk-p-name" id="lk-p-name"></h2>
+        <p class="lk-p-desc"></p>
+        <figure class="lk-p-tile"><img alt="" decoding="async"></figure>
+      </div>
+      <div class="lk-p-bar">
+        <a class="lk-shop" target="_blank" rel="noopener">Shop on qween.com</a>
+        <p class="lk-p-price"></p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lk-detail-nav" aria-hidden="true">
+    <button type="button" class="lk-arrow" data-step="-1" aria-label="Previous piece">←</button>
+    <span class="lk-count"></span>
+    <button type="button" class="lk-arrow" data-step="1" aria-label="Next piece">→</button>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="module" src="js/look.js"></script>
+</body>
+</html>

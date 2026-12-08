@@ -1,0 +1,241 @@
+{
+ "_comment": "qw-* = real QWEEN catalogue products (wornInFilm: true = the exact piece she wears in the campaign). pg-* = pieces worn in the film still without catalogue data (PLACEHOLDER). Prices as on qween.com, 2 Dec 2026.",
+ "products": {
+  "pg-02": {
+   "placeholder": true,
+   "name": "Gemstone Ear Climber",
+   "category": "Ear jewellery",
+   "description": "A climb of blue and berry stones that follows the curve of the ear.",
+   "price": null,
+   "image": "media/products/pg-02.webp",
+   "url": null,
+   "catalogueSlug": null,
+   "productCode": null,
+   "tryOn": {
+    "available": false,
+    "surface": "FACE"
+   }
+  },
+  "pg-03": {
+   "placeholder": true,
+   "name": "Statement Cluster Ring",
+   "category": "Ring",
+   "description": "A tumble of rubies made to be seen around a glass.",
+   "price": null,
+   "image": "media/products/pg-03.webp",
+   "url": null,
+   "catalogueSlug": null,
+   "productCode": null,
+   "tryOn": {
+    "available": false,
+    "surface": "HAND"
+   }
+  },
+  "pg-04": {
+   "placeholder": true,
+   "name": "Ruby Line Bracelet",
+   "category": "Bracelet",
+   "description": "A fine line of rubies that moves with every gesture.",
+   "price": null,
+   "image": "media/products/pg-04.webp",
+   "url": null,
+   "catalogueSlug": null,
+   "productCode": null,
+   "tryOn": {
+    "available": false,
+    "surface": "HAND"
+   }
+  },
+  "pg-05": {
+   "placeholder": true,
+   "name": "Pavé Dome Ring",
+   "category": "Ring",
+   "description": "A rose-gold dome, densely set, quietly loud.",
+   "price": null,
+   "image": "media/products/pg-05.webp",
+   "url": null,
+   "catalogueSlug": null,
+   "productCode": null,
+   "tryOn": {
+    "available": false,
+    "surface": "HAND"
+   }
+  },
+  "pg-06": {
+   "placeholder": true,
+   "name": "Ruby Drop Lariat",
+   "category": "Necklace",
+   "description": "Two pavé spheres on a long, slow line — a little mystery at the neckline.",
+   "price": null,
+   "image": "media/products/pg-06.webp",
+   "url": null,
+   "catalogueSlug": null,
+   "productCode": null,
+   "tryOn": {
+    "available": false,
+    "surface": null
+   }
+  },
+  "pg-08": {
+   "placeholder": true,
+   "name": "Filigree Bloom Bracelet",
+   "category": "Bracelet",
+   "description": "A filigree bloom between two pink-stone domes. Anything but subtle.",
+   "price": null,
+   "image": "media/products/pg-08.webp",
+   "url": null,
+   "catalogueSlug": null,
+   "productCode": null,
+   "tryOn": {
+    "available": false,
+    "surface": "HAND"
+   }
+  },
+  "pg-10": {
+   "placeholder": true,
+   "name": "Diamond Drop Earrings",
+   "category": "Earrings",
+   "description": "A last flash of light as she turns to leave.",
+   "price": null,
+   "image": "media/products/pg-10.webp",
+   "url": null,
+   "catalogueSlug": null,
+   "productCode": null,
+   "tryOn": {
+    "available": false,
+    "surface": "FACE"
+   }
+  },
+  "qw-worth-the-wait": {
+   "placeholder": false,
+   "name": "Worth the Wait",
+   "category": "Earrings",
+   "description": "A sweep of diamonds into pink sapphires and ruby, finished with a pear-cut drop. 14 KT rose bloom gold.",
+   "price": 75125,
+   "image": "media/catalogue/wtw-hero.webp",
+   "model": "media/catalogue/wtw.glb",
+   "metal": "rose",
+   "url": "https://www.qween.com/product/worth-the-wait",
+   "catalogueSlug": "worth-the-wait",
+   "productCode": "G8E25CLZ1R",
+   "variantCode": "G8E25CLZ1RARR113D",
+   "tryOn": {
+    "available": true,
+    "surface": "FACE",
+    "url": "https://www.qween.com/virtual-try-on/face/G8E25CLZ1R"
+   }
+  },
+  "qw-power-play": {
+   "placeholder": false,
+   "name": "Power Play Emerald Drops",
+   "category": "Earrings",
+   "description": "Diamond-set coils that fall to a pear-cut emerald. 14 KT desert noon gold.",
+   "price": 73899,
+   "image": "media/catalogue/ppd-hero.webp",
+   "model": "media/catalogue/ppd.glb",
+   "metal": "yellow",
+   "url": "https://www.qween.com/product/power-play-emerald-drops",
+   "catalogueSlug": "power-play-emerald-drops",
+   "productCode": "G8E25CLV6R",
+   "variantCode": "G8E25CLV6RAYE113D",
+   "tryOn": {
+    "available": true,
+    "surface": "FACE",
+    "url": "https://www.qween.com/virtual-try-on/face/G8E25CLV6R"
+   }
+  },
+  "qw-my-blue-era": {
+   "placeholder": false,
+   "name": "My Blue Era Ring",
+   "category": "Ring",
+   "description": "Two rows of blue sapphires set all the way round. 14 KT rose bloom gold.",
+   "price": 52730,
+   "image": "media/catalogue/mbe-hero.webp",
+   "model": "media/catalogue/mbe.glb",
+   "metal": "rose",
+   "url": "https://www.qween.com/product/my-blue-era-ring",
+   "catalogueSlug": "my-blue-era-ring",
+   "productCode": "G8R25CLDZR",
+   "variantCode": "G8R25CLDZRARB2000",
+   "tryOn": {
+    "available": true,
+    "surface": "HAND",
+    "url": "https://www.qween.com/virtual-try-on/hand/G8R25CLDZR"
+   }
+  },
+  "qw-fireworks-fan": {
+   "placeholder": false,
+   "wornInFilm": true,
+   "name": "Fireworks Fan Necklace",
+   "category": "Necklace",
+   "description": "Fan-shaped links crowned with pink sapphire pavé converge into a sunburst centrepiece of radiating blades. Ruby ombré and diamond, 14 KT rose gold.",
+   "price": 228587,
+   "image": "media/catalogue/ffn-hero.webp",
+   "metal": "rose",
+   "url": "https://www.qween.com/product/fireworks-fan-necklace?variantCode=G8N26DBA4RAR0113D",
+   "catalogueSlug": "fireworks-fan-necklace",
+   "variantCode": "G8N26DBA4RAR0113D",
+   "productCode": "G8N26DBA4R",
+   "tryOn": {
+    "available": false,
+    "surface": null
+   }
+  },
+  "qw-confetti-cascade": {
+   "placeholder": false,
+   "wornInFilm": true,
+   "name": "Confetti Cascade Necklace",
+   "category": "Necklace",
+   "description": "A cascade of multicoloured stones, each cut differently, tumbles into a deep V and trails into a single drop. Rhodolite, 14 KT rose gold.",
+   "price": 207037,
+   "image": "media/catalogue/ccn-hero.webp",
+   "metal": "rose",
+   "url": "https://www.qween.com/product/confetti-cascade-necklace?variantCode=G8N26CFA0RART4000",
+   "catalogueSlug": "confetti-cascade-necklace",
+   "variantCode": "G8N26CFA0RART4000",
+   "productCode": "G8N26CFA0R",
+   "tryOn": {
+    "available": false,
+    "surface": null
+   }
+  },
+  "qw-glitterball-burst": {
+   "placeholder": false,
+   "wornInFilm": true,
+   "name": "Glitterball Burst Earrings",
+   "category": "Earrings",
+   "description": "A domed sphere of bezel-set pink sapphires, ringed by fanned, faceted paddles in a starburst. Ruby ombré, 14 KT rose gold.",
+   "price": 145390,
+   "image": "media/catalogue/gbe-hero.webp",
+   "model": "media/catalogue/gbe.glb",
+   "metal": "rose",
+   "url": "https://www.qween.com/product/glitterball-burst-earrings?variantCode=G8E26DBA3RAR01000",
+   "catalogueSlug": "glitterball-burst-earrings",
+   "variantCode": "G8E26DBA3RAR01000",
+   "productCode": "G8E26DBA3R",
+   "tryOn": {
+    "available": false,
+    "surface": "FACE"
+   }
+  },
+  "qw-cluster-confetti-bangle": {
+   "placeholder": false,
+   "wornInFilm": true,
+   "name": "Cluster Confetti Oval Bangle",
+   "category": "Bangle",
+   "description": "An oval cluster of rounded, bezel-set stones at the centre of a slender bangle, bridged by bands of pavé. Ruby ombré and diamond, 14 KT rose gold.",
+   "price": 202966,
+   "image": "media/catalogue/cob-hero.webp",
+   "model": "media/catalogue/cob.glb",
+   "metal": "rose",
+   "url": "https://www.qween.com/product/cluster-confetti-oval-bangle?variantCode=G8B26DBA7RAR0113D",
+   "catalogueSlug": "cluster-confetti-oval-bangle",
+   "variantCode": "G8B26DBA7RAR0113D",
+   "productCode": "G8B26DBA7R",
+   "tryOn": {
+    "available": false,
+    "surface": "HAND"
+   }
+  }
+ }
+}

@@ -1,0 +1,475 @@
+{
+ "_comment": "Jewellery hotspots. start/end and keyframe times are VIDEO seconds. keyframes: [t, x, y] where x/y are 0\u20131 of the SOURCE frame (1920\u00d7860, subtitles cropped). Position is interpolated between keyframes. Map and refine them at /editor.html. confidence: measured | estimate.",
+ "hotspots": [
+  {
+   "id": "hs-open-necklace",
+   "productId": "qw-confetti-cascade",
+   "label": "The Opening Look",
+   "start": 1.35,
+   "end": 2.4,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     1.35,
+     0.565,
+     0.86
+    ],
+    [
+     2.4,
+     0.565,
+     0.86
+    ]
+   ]
+  },
+  {
+   "id": "hs-open-bracelet",
+   "productId": "pg-04",
+   "label": "The Opening Look",
+   "start": 3.3,
+   "end": 4.1,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     3.3,
+     0.4,
+     0.74
+    ],
+    [
+     4.1,
+     0.4,
+     0.75
+    ]
+   ]
+  },
+  {
+   "id": "hs-entrance-necklace",
+   "productId": "qw-confetti-cascade",
+   "label": "Made to be seen",
+   "start": 10.35,
+   "end": 11.4,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     10.35,
+     0.55,
+     0.5
+    ],
+    [
+     10.75,
+     0.57,
+     0.52
+    ],
+    [
+     11.4,
+     0.585,
+     0.55
+    ]
+   ]
+  },
+  {
+   "id": "hs-profile-climber",
+   "productId": "pg-02",
+   "label": "The Conversation Starter",
+   "start": 11.5,
+   "end": 12.0,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     11.5,
+     0.67,
+     0.41
+    ],
+    [
+     12.0,
+     0.6,
+     0.37
+    ]
+   ]
+  },
+  {
+   "id": "hs-wine-ring",
+   "productId": "pg-03",
+   "label": "The Conversation Starter",
+   "start": 13.6,
+   "end": 14.4,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     13.6,
+     0.585,
+     0.62
+    ],
+    [
+     14.0,
+     0.6,
+     0.59
+    ],
+    [
+     14.4,
+     0.6,
+     0.58
+    ]
+   ]
+  },
+  {
+   "id": "hs-hands-ring",
+   "productId": "pg-05",
+   "label": "The Conversation Starter",
+   "start": 17.52,
+   "end": 18.0,
+   "enabled": false,
+   "confidence": "estimate",
+   "keyframes": [
+    [
+     17.52,
+     0.67,
+     0.66
+    ],
+    [
+     18.0,
+     0.405,
+     0.52
+    ]
+   ]
+  },
+  {
+   "id": "hs-lariat",
+   "productId": "pg-06",
+   "label": "The Conversation Starter",
+   "start": 18.25,
+   "end": 19.35,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     18.25,
+     0.48,
+     0.3
+    ],
+    [
+     18.45,
+     0.48,
+     0.48
+    ],
+    [
+     18.95,
+     0.485,
+     0.45
+    ],
+    [
+     19.35,
+     0.475,
+     0.47
+    ]
+   ]
+  },
+  {
+   "id": "hs-studs",
+   "productId": "qw-glitterball-burst",
+   "label": "The Second Glance",
+   "start": 23.85,
+   "end": 24.95,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     23.85,
+     0.46,
+     0.23
+    ],
+    [
+     24.0,
+     0.44,
+     0.44
+    ],
+    [
+     24.15,
+     0.41,
+     0.61
+    ],
+    [
+     24.3,
+     0.38,
+     0.71
+    ],
+    [
+     24.45,
+     0.37,
+     0.76
+    ],
+    [
+     24.6,
+     0.36,
+     0.79
+    ],
+    [
+     24.95,
+     0.36,
+     0.82
+    ]
+   ]
+  },
+  {
+   "id": "hs-bloom-bracelet",
+   "productId": "pg-08",
+   "label": "Anything but Subtle",
+   "start": 29.82,
+   "end": 30.5,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     29.82,
+     0.555,
+     0.46
+    ],
+    [
+     30.15,
+     0.53,
+     0.47
+    ],
+    [
+     30.5,
+     0.51,
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "hs-starburst",
+   "productId": "qw-fireworks-fan",
+   "label": "The Main Event",
+   "start": 33.0,
+   "end": 33.85,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     33.0,
+     0.48,
+     0.73
+    ],
+    [
+     33.4,
+     0.48,
+     0.73
+    ],
+    [
+     33.85,
+     0.45,
+     0.77
+    ]
+   ]
+  },
+  {
+   "id": "hs-climber",
+   "productId": "pg-02",
+   "label": "The Last Word",
+   "start": 43.48,
+   "end": 44.4,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     43.48,
+     0.55,
+     0.42
+    ],
+    [
+     43.9,
+     0.57,
+     0.39
+    ],
+    [
+     44.4,
+     0.55,
+     0.42
+    ]
+   ]
+  },
+  {
+   "id": "hs-final-drops",
+   "productId": "pg-10",
+   "label": "The Last Word",
+   "start": 47.25,
+   "end": 48.1,
+   "enabled": false,
+   "confidence": "estimate",
+   "keyframes": [
+    [
+     47.25,
+     0.43,
+     0.22
+    ],
+    [
+     47.6,
+     0.42,
+     0.22
+    ],
+    [
+     48.1,
+     0.41,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "hs-bangle",
+   "productId": "qw-cluster-confetti-bangle",
+   "label": "No plus one",
+   "start": 22.64,
+   "end": 23.72,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     22.66,
+     0.42,
+     0.44
+    ],
+    [
+     22.9,
+     0.39,
+     0.51
+    ],
+    [
+     23.12,
+     0.38,
+     0.49
+    ],
+    [
+     23.32,
+     0.37,
+     0.52
+    ],
+    [
+     23.52,
+     0.35,
+     0.52
+    ],
+    [
+     23.68,
+     0.34,
+     0.52
+    ]
+   ]
+  },
+  {
+   "id": "hs-studs-macro",
+   "productId": "qw-glitterball-burst",
+   "label": "All eyes on me",
+   "start": 25.04,
+   "end": 25.9,
+   "enabled": false,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     25.05,
+     0.6,
+     0.63
+    ],
+    [
+     25.35,
+     0.61,
+     0.64
+    ],
+    [
+     25.65,
+     0.58,
+     0.63
+    ],
+    [
+     25.88,
+     0.59,
+     0.62
+    ]
+   ]
+  },
+  {
+   "id": "os-ring",
+   "productId": "pg-05",
+   "label": "The Conversation Starter",
+   "start": 8.28,
+   "end": 9.03,
+   "enabled": true,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     8.28,
+     0.47,
+     0.61
+    ],
+    [
+     8.68,
+     0.46,
+     0.56
+    ],
+    [
+     9.03,
+     0.46,
+     0.52
+    ]
+   ],
+   "_shifted": true
+  },
+  {
+   "id": "os-necklace",
+   "productId": "qw-confetti-cascade",
+   "label": "Made to be seen",
+   "start": 10.08,
+   "end": 11.23,
+   "enabled": true,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     10.08,
+     0.61,
+     0.45
+    ],
+    [
+     10.88,
+     0.6,
+     0.57
+    ],
+    [
+     11.23,
+     0.53,
+     0.56
+    ]
+   ],
+   "_shifted": true
+  },
+  {
+   "id": "os-climber",
+   "productId": "pg-02",
+   "label": "All eyes on me",
+   "start": 11.38,
+   "end": 11.84,
+   "enabled": true,
+   "confidence": "measured",
+   "keyframes": [
+    [
+     11.38,
+     0.68,
+     0.4
+    ],
+    [
+     11.63,
+     0.63,
+     0.35
+    ],
+    [
+     11.84,
+     0.59,
+     0.33
+    ]
+   ],
+   "_shifted": true
+  }
+ ]
+}

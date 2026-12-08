@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qween — The Party Girl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&family=Roboto+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/poster.jpg">
+<style>
+  :root{
+    --accent:#DC4A34;          /* Qween coral, sampled from the end card */
+    --ink:#0b0b0b;
+    --margin:40px;
+    --gutter:20px;
+    --display:'Anton', 'Oswald', Impact, sans-serif;
+    --cond:'Roboto Condensed', 'Arial Narrow', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--ink)}
+  body{background:var(--ink);color:var(--accent);font-family:var(--cond);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+
+  /* ───────── HERO: tall track + pinned scene ───────── */
+  .hero{position:relative;height:calc(var(--track-vh,300) * 1vh + 100vh)} /* +100vh = runway the handoff slides over */
+  .hero__track{position:absolute;top:0;left:0;right:0;height:calc(var(--track-vh,300) * 1vh);pointer-events:none}
+  .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#140d10 url(assets/poster.jpg) center/cover no-repeat}
+  .scene video,.scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .scene canvas{display:none}
+  .scene.use-frames canvas{display:block}
+  .scene.use-frames video{display:none}
+  .shade{position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to right, rgba(0,0,0,.25), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(0,0,0,.25)),
+      linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,.25));}
+
+  /* 12-column overlay grid, 40px outer margin */
+  .overlay{position:absolute;inset:0;padding:var(--margin);padding-right:calc(var(--margin) + 36px);
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--gutter);
+    text-transform:uppercase;pointer-events:none}
+  .overlay a{pointer-events:auto}
+  [data-beat]{opacity:0;transform:translate3d(0,20px,0);will-change:opacity,transform}
+
+  .meta{font:500 11px/1.35 var(--cond);letter-spacing:.14em}
+  .meta--a{grid-column:1 / 4;grid-row:1}
+  .meta--b{grid-column:5 / 8;grid-row:1}
+  .meta[data-beat]{opacity:1;transform:none}
+
+  .head{grid-column:8 / 13;grid-row:1;text-align:right;justify-self:end}
+  .head h2{font:400 clamp(28px,4vw,72px)/.92 var(--display);letter-spacing:.005em}
+  .head p{margin-top:10px;font:400 13px/1.3 var(--cond);letter-spacing:.12em}
+
+  .id{grid-column:1 / 6;grid-row:3;align-self:end}
+  .icon{width:34px;height:34px;margin-bottom:14px;display:block}
+  .name{font:400 min(18vw,33vh)/.8 var(--display);letter-spacing:-.005em;margin-left:-.04em}
+  .name span{display:block}
+  .bio{margin-top:22px;max-width:440px;font:400 15px/1.32 var(--cond);text-align:justify;hyphens:auto;letter-spacing:.02em}
+  .bio[data-beat]{filter:blur(8px)}
+  .progress{position:relative;margin-top:22px;max-width:440px;height:12px}
+  .progress::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;opacity:.7}
+  .progress i{position:absolute;top:0;left:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+    border:1.5px solid var(--accent);background:linear-gradient(90deg,var(--accent) 50%,rgba(0,0,0,.35) 50%)}
+
+  .drop{grid-column:10 / 13;grid-row:3;align-self:end;justify-self:end;text-align:right}
+  .drop b{display:block;width:44px;height:44px;background:var(--accent);margin:0 0 14px auto}
+  .drop span{display:block}
+  .drop .k{font:500 11px/1 var(--cond);letter-spacing:.16em}
+  .drop .t{font:400 clamp(22px,2.4vw,40px)/.95 var(--display);margin:8px 0 6px}
+  .drop .d{font:400 13px/1 var(--cond);letter-spacing:.14em}
+
+  /* product hotspots (positioned in JS from video-frame coordinates) */
+  .overlay{transition:opacity .25s linear}
+  .hotspots{position:absolute;inset:0;pointer-events:none;z-index:3}
+  .hs{position:absolute;left:0;top:0;opacity:0;visibility:hidden;color:#f4ece4}
+  .hs .dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;
+    border:1.5px solid #f4ece4;background:rgba(244,236,228,.18);box-shadow:0 0 0 0 rgba(244,236,228,.5);animation:hsPulse 2.2s ease-out infinite}
+  .hs .dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#f4ece4}
+  @keyframes hsPulse{0%{box-shadow:0 0 0 0 rgba(244,236,228,.55)}70%,100%{box-shadow:0 0 0 16px rgba(244,236,228,0)}}
+  .hs .lead{position:absolute;left:0;top:0;height:1px;background:rgba(244,236,228,.85);transform-origin:0 50%}
+  .hs .card{position:absolute;left:0;top:0;width:max-content;max-width:260px;pointer-events:auto;
+    text-shadow:0 1px 14px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4);font-family:'Jost',system-ui,sans-serif;font-weight:300}
+  .hs .card .k{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+  .hs .card .n{display:block;font:400 clamp(24px,2.2vw,34px)/1.05 'Cormorant Garamond',Georgia,serif;margin:6px 0 4px}
+  .hs .card .m{display:block;font-size:12px;letter-spacing:.08em;opacity:.8}
+  .hs .card a{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;
+    padding-bottom:4px;border-bottom:1px solid rgba(244,236,228,.6)}
+  .hs .card.right{text-align:left}
+  .hs .card.left{text-align:right}
+  .reduced .hotspots{display:none}
+
+  /* fixed MENU tab */
+  .menu{position:fixed;z-index:20;right:0;top:50%;transform:translateY(-50%);width:36px;height:132px;
+    background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .3s,color .3s}
+  .menu span{transform:rotate(-90deg);font:500 13px/1 var(--cond);letter-spacing:.3em;white-space:nowrap;padding-left:.3em}
+  .menu.on-dark{background:#eee5dc;color:#0e0b0c}
+
+  /* ───────── STORY: the jewellery, her name, her night ───────── */
+  .story{position:relative;z-index:5;margin-top:-100vh;background:#0e0b0c;color:#eee5dc;
+    padding:clamp(80px,10vw,160px) var(--margin) 40px;box-shadow:0 -30px 80px rgba(0,0,0,.5);
+    font-family:'Jost',system-ui,sans-serif;font-weight:300}
+  .story .eyebrow{font:400 11px/1.4 'Jost',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(238,229,220,.55)}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+  .intro{max-width:880px;margin:0 auto;text-align:center}
+  .intro h2{font:italic 400 clamp(40px,6vw,92px)/1 'Cormorant Garamond',Georgia,serif;margin:22px 0 28px}
+  .intro p{font-size:clamp(16px,1.3vw,19px);line-height:1.7;color:rgba(238,229,220,.78);max-width:620px;margin:0 auto}
+  .pieces{list-style:none;margin-top:clamp(90px,12vw,180px);display:grid;gap:clamp(90px,12vw,190px)}
+  .piece{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center}
+  .piece figure{grid-column:1 / 8;overflow:hidden;aspect-ratio:4 / 3;background:#1a1416}
+  .piece img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+  .piece .txt{grid-column:9 / 13}
+  .piece:nth-child(even) figure{grid-column:6 / 13;grid-row:1}
+  .piece:nth-child(even) .txt{grid-column:1 / 5;grid-row:1}
+  .piece h3{font:400 clamp(34px,3.4vw,56px)/1.02 'Cormorant Garamond',Georgia,serif;margin:16px 0 6px}
+  .piece .mat{font-size:13px;letter-spacing:.08em;color:rgba(238,229,220,.5)}
+  .piece blockquote{font:italic 400 clamp(20px,1.7vw,26px)/1.35 'Cormorant Garamond',Georgia,serif;margin:28px 0 16px;color:#f4ece4}
+  .piece p{font-size:16px;line-height:1.75;color:rgba(238,229,220,.75)}
+  .piece a{display:inline-block;margin-top:26px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;
+    padding-bottom:6px;border-bottom:1px solid rgba(238,229,220,.4)}
+  .piece a:hover{border-color:#eee5dc}
+  [data-reveal]{opacity:0;transform:translate3d(0,30px,0);will-change:opacity,transform}
+  .outro{margin:clamp(120px,14vw,220px) auto 0;text-align:center;max-width:760px}
+  .outro h2{font:italic 400 clamp(40px,5.5vw,84px)/1.05 'Cormorant Garamond',Georgia,serif;margin:20px 0 30px}
+  .outro nav{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 40px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+  .outro nav a{text-decoration:none;border-bottom:1px solid rgba(238,229,220,.4);padding-bottom:6px}
+  footer{margin-top:clamp(100px,12vw,170px);padding-top:18px;border-top:1px solid rgba(238,229,220,.15);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,229,220,.5)}
+
+  /* ───────── small screens ───────── */
+  @media (max-width:760px){
+    :root{--margin:20px;--gutter:10px}
+    .overlay{grid-template-rows:auto auto 1fr auto auto}
+    .meta--a{grid-column:1 / 7}
+    .meta--b{grid-column:7 / 13;text-align:right}
+    .head{grid-column:1 / 13;grid-row:2;margin-top:18px}
+    .head p{font-size:11px}
+    .id{grid-column:1 / 13;grid-row:4}
+    .name{font-size:min(30vw,26vh)}
+    .bio{font-size:13px;margin-top:14px;max-width:none}
+    .progress{max-width:none;margin-top:14px}
+    .drop{grid-column:1 / 13;grid-row:5;margin-top:16px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:end;text-align:left;justify-self:stretch}
+    .drop b{grid-row:1 / 4;width:30px;height:30px;margin:0}
+    .drop .t{font-size:22px;margin:4px 0}
+    .hs .card{max-width:190px}
+    .hs .card .n{font-size:22px}
+    .icon{width:26px;height:26px;margin-bottom:8px}
+    .story{padding-right:calc(var(--margin) + 36px)}
+    .piece figure,.piece:nth-child(even) figure{grid-column:1 / 13;grid-row:1}
+    .piece .txt,.piece:nth-child(even) .txt{grid-column:1 / 13;grid-row:2;margin-top:26px}
+  }
+
+  /* ───────── reduced motion: one still frame, everything visible ───────── */
+  .reduced .hero{height:auto}
+  .reduced .scene{position:relative}
+  .reduced .scene video,.reduced .scene canvas{display:none}
+  .reduced [data-beat]{opacity:1 !important;transform:none !important;filter:none !important}
+  .reduced .story{margin-top:0}
+  .reduced [data-reveal]{opacity:1 !important;transform:none !important}
+</style>
+</head>
+<body>
+
+<a class="menu" href="#menu" aria-label="Open menu"><span>MENU</span></a>
+
+<section class="hero" id="hero" aria-label="Qween persona: The Party Girl">
+  <div class="hero__track" id="track"></div>
+  <div class="scene" id="scene">
+    <video id="vid" muted playsinline preload="auto" poster="assets/poster.jpg" disablepictureinpicture aria-hidden="true"></video>
+    <canvas id="cvs" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="hotspots" id="hotspots" aria-label="Pieces in this film"></div>
+
+    <div class="overlay">
+      <p class="meta meta--a" data-beat="meta">Fine jewellery<br>Made in India</p>
+      <p class="meta meta--b" data-beat="meta">Persona 01<br>The Party Girl</p>
+
+      <div class="head" data-beat="headline">
+        <h2>Take up<br>space</h2>
+        <p>Jewellery for the ones who arrive late</p>
+      </div>
+
+      <div class="id">
+        <svg class="icon" data-beat="name" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 26 L6 10 L12 17 L17 6 L22 17 L28 10 L30 26 Z" stroke-linejoin="miter"/>
+          <path d="M4 30 H30"/>
+        </svg>
+        <h1 class="name" data-beat="name" aria-label="Qween"><span>QW</span><span>EEN</span></h1>
+        <p class="bio" data-beat="bio">
+          They call her the It-Girl. She arrives when the party is ready for her, walks in without a plus-one,
+          and lets everyone else do the talking. Every piece is cut to be noticed across the room — rubies, rose gold
+          and a little bit of trouble. She dances knowing everyone is watching, and by the time the night begins,
+          she's already on to the next one.
+        </p>
+        <div class="progress" data-beat="progress" aria-hidden="true"><i id="marker"></i></div>
+      </div>
+
+      <div class="drop" data-beat="drop">
+        <b></b>
+        <span class="k">New drop</span>
+        <span class="t">The Party Girl Edit</span>
+        <span class="d">27.10.26</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-label="The Party Girl edit">
+  <header class="intro" data-reveal>
+    <p class="eyebrow">Qween · Persona 01</p>
+    <h2>The Party Girl</h2>
+    <p>She's been called the It-Girl, and she has stopped correcting people. She arrives when the party is ready for her,
+       never brings a plus-one, and lets the room do the talking. This is her night — told in six pieces.</p>
+  </header>
+
+  <ol class="pieces">
+    <li class="piece" id="piece-1">
+      <figure><img src="assets/pieces/p1.webp" alt="Ruby cascade necklace worn on the collarbone" loading="lazy" style="object-position:58% 50%" data-reveal-img></figure>
+      <div class="txt" data-reveal>
+        <p class="eyebrow">01 — The Entrance</p>
+        <h3>Ruby Cascade Necklace</h3>
+        <p class="mat">Rose gold · rubies</p>
+        <blockquote>“I arrive when the party is ready for me.”</blockquote>
+        <p>The first thing the room notices. A fall of rubies that catches every light on the way in — so she never has to announce herself.</p>
+        <a href="#">Discover the piece</a>
+      </div>
+    </li>
+    <li class="piece" id="piece-2">
+      <figure><img src="assets/pieces/p2.webp" alt="Cocktail ring on a hand holding a wine glass" loading="lazy" style="object-position:62% 50%" data-reveal-img></figure>
+      <div class="txt" data-reveal>
+        <p class="eyebrow">02 — No Plus-One</p>
+        <h3>After-Hours Cocktail Ring</h3>
+        <p class="mat">Rose gold · rubies</p>
+        <blockquote>“Coming in alone is the most interesting thing you can do.”</blockquote>
+        <p>Made to be seen around a glass. A ring with enough presence that she's never really alone at the bar.</p>
+        <a href="#">Discover the piece</a>
+      </div>
+    </li>
+    <li class="piece" id="piece-3">
+      <figure><img src="assets/pieces/p3.webp" alt="Drop lariat pendant on the neckline" loading="lazy" style="object-position:66% 50%" data-reveal-img></figure>
+      <div class="txt" data-reveal>
+        <p class="eyebrow">03 — Let Them Talk</p>
+        <h3>Ruby Drop Lariat</h3>
+        <p class="mat">Rose gold · rubies</p>
+        <blockquote>“Everyone thinks they know me. Let them have their fantasies.”</blockquote>
+        <p>A long, quiet line that draws the eye down and keeps a little mystery. Light enough to forget, impossible for anyone else to miss.</p>
+        <a href="#">Discover the piece</a>
+      </div>
+    </li>
+    <li class="piece" id="piece-4">
+      <figure><img src="assets/pieces/p4.webp" alt="Filigree bracelet on the wrist" loading="lazy" style="object-position:22% 50%" data-reveal-img></figure>
+      <div class="txt" data-reveal>
+        <p class="eyebrow">04 — Walk the Talk</p>
+        <h3>Filigree Bloom Bracelet</h3>
+        <p class="mat">White &amp; rose gold · pink stones</p>
+        <blockquote>“While everyone else likes to talk, I prefer to walk.”</blockquote>
+        <p>For the hand that moves while she speaks. A filigree bloom between two pink stones, set to turn with every gesture.</p>
+        <a href="#">Discover the piece</a>
+      </div>
+    </li>
+    <li class="piece" id="piece-5">
+      <figure><img src="assets/pieces/p5.webp" alt="Starburst collar necklace in rose gold" loading="lazy" style="object-position:40% 50%" data-reveal-img></figure>
+      <div class="txt" data-reveal>
+        <p class="eyebrow">05 — The Dance Floor</p>
+        <h3>Starburst Collar</h3>
+        <p class="mat">Rose gold · rubies</p>
+        <blockquote>“Dance like no one's watching? I dance knowing everyone is.”</blockquote>
+        <p>The centrepiece of her night. A burst of polished rose gold that moves when she does — made for the spotlight, not the sidelines.</p>
+        <a href="#">Discover the piece</a>
+      </div>
+    </li>
+    <li class="piece" id="piece-6">
+      <figure><img src="assets/pieces/p6.webp" alt="Gemstone ear climber" loading="lazy" style="object-position:66% 50%" data-reveal-img></figure>
+      <div class="txt" data-reveal>
+        <p class="eyebrow">06 — The Next One</p>
+        <h3>Gemstone Ear Climber</h3>
+        <p class="mat">Rose gold · blue topaz · rhodolite</p>
+        <blockquote>“Just when you think the night has begun, I'm already on to the next one.”</blockquote>
+        <p>The last thing you see as she turns to leave. A climb of blue and berry stones along the ear — her signature exit.</p>
+        <a href="#">Discover the piece</a>
+      </div>
+    </li>
+  </ol>
+
+  <div class="outro" data-reveal>
+    <p class="eyebrow">Take up space</p>
+    <h2>Bring out the Party Girl.</h2>
+    <nav aria-label="Next"><a href="#">Shop the edit</a><a href="#">Book a styling</a><a href="#">Find a store</a></nav>
+  </div>
+
+  <footer id="menu">
+    <span>© 2026 Qween</span>
+    <span>Persona 01 / The Party Girl</span>
+    <span>27.10.26</span>
+  </footer>
+</section>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   CONFIG — retime every beat here. Text beats are scroll progress p
+   (0 → 1 across the pinned track); hotspots are in VIDEO seconds.
+   Shots in qween-persona-scrub.mp4 (9.21 s @ 24fps), start → p:
+     0.00 face · 0.90 necklace (.10) · 1.80 bar (.20) · 2.65 ring (.29)
+     3.55 lariat (.39) · 4.55 orange face (.49) · 5.45 bracelet (.59)
+     6.15 starburst (.67) · 6.95 ear climber (.75) · 7.75 walk-in (.84)
+   ════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  trackVh: 600,            // scroll length of the scrub track (the hero adds +100vh runway for the story section)
+  lerp: 0.15,              // smoothing toward target each frame
+  duration: 9.2083,        // seconds in the scrub clip (used by frames mode + hotspots)
+  source: { w: 1920, h: 860 }, // frame size the hotspot x/y are measured against
+  video: { src: 'assets/qween-persona-scrub.mp4', srcSmall: 'assets/qween-persona-scrub-720.mp4', smallBelow: 1100 },
+  // Landscape set (960w) for wide screens; full-res centre crop (760×860) for portrait screens so phones stay sharp.
+  frames: { path: (i, portrait) => `assets/${portrait ? 'seq2-portrait' : 'seq2'}/f_${String(i + 1).padStart(3, '0')}.webp`, count: 221 },
+  // Seek stutter guard: if the average seek takes longer than this (ms), switch to the canvas frame sequence.
+  stutterMs: 140,
+  dimTextDuringHotspot: 0.08,   // hero text opacity while a piece is on screen (1 = no dimming)
+  beats: {
+    meta:     null,                // visible from p = 0
+    name:     [0.15, 0.22],
+    headline: [0.19, 0.26],
+    bio:      [0.47, 0.52],        // fade in (to 0.3 opacity, blurred)…
+    bioSharp: [0.50, 0.58],        // …then sharpen to clear
+    progress: [0.83, 0.89],
+    drop:     [0.83, 0.89],
+  },
+  /* Hotspots: t = [in, out] in VIDEO seconds. path = keyframes [seconds, x, y] tracking the piece in the
+     frame (x/y are 0–1 of the source frame); position is interpolated between them.
+     side = preferred label side; it flips automatically if there isn't room. */
+  hotspots: [
+    { id: 1, t: [0.90, 1.80], path: [[0.90, .550, .50], [1.35, .570, .52], [1.80, .585, .55]], side: 'right', k: '01 — The Entrance',   name: 'Ruby Cascade Necklace',     mat: 'Rose gold · rubies' },
+    { id: 2, t: [2.65, 3.55], path: [[2.65, .585, .62], [3.10, .600, .59], [3.55, .600, .58]], side: 'left',  k: '02 — No Plus-One',     name: 'After-Hours Cocktail Ring', mat: 'Rose gold · rubies' },
+    { id: 3, t: [3.55, 4.55], path: [[3.55, .480, .28], [3.80, .480, .48], [4.30, .485, .45], [4.55, .475, .47]], side: 'right', k: '03 — Let Them Talk', name: 'Ruby Drop Lariat', mat: 'Rose gold · rubies' },
+    { id: 4, t: [5.45, 6.15], path: [[5.45, .555, .46], [5.80, .530, .47], [6.15, .510, .45]], side: 'right', k: '04 — Walk the Talk',   name: 'Filigree Bloom Bracelet',   mat: 'White & rose gold · pink stones' },
+    { id: 5, t: [6.15, 6.95], path: [[6.15, .480, .73], [6.55, .480, .73], [6.95, .450, .77]], side: 'right', k: '05 — The Dance Floor', name: 'Starburst Collar',          mat: 'Rose gold · rubies' },
+    { id: 6, t: [6.95, 7.75], path: [[6.95, .550, .42], [7.35, .570, .39], [7.75, .550, .42]], side: 'left',  k: '06 — The Next One',    name: 'Gemstone Ear Climber',      mat: 'Rose gold · blue topaz · rhodolite' },
+  ],
+  hotspotFade: 0.12,       // seconds to fade a hotspot in/out at each end of its shot
+};
+
+(() => {
+  const $ = s => document.querySelector(s);
+  const track = $('#track'), scene = $('#scene'), vid = $('#vid'), cvs = $('#cvs');
+  const marker = $('#marker'), menu = $('.menu'), handoff = $('#story');
+  const reveals = [...document.querySelectorAll('[data-reveal]')], revealImgs = [...document.querySelectorAll('[data-reveal-img]')];
+  const beatEls = [...document.querySelectorAll('[data-beat]')];
+  const overlay = $('.overlay'), hsLayer = $('#hotspots');
+  const hsEls = CONFIG.hotspots.map(h => {
+    const el = document.createElement('div');
+    el.className = 'hs';
+    el.innerHTML = `<i class="lead"></i><span class="dot"></span>
+      <div class="card"><span class="k">${h.k}</span><span class="n">${h.name}</span><span class="m">${h.mat}</span>
+      <a href="#piece-${h.id}">View piece</a></div>`;
+    hsLayer.appendChild(el);
+    return { h, el, lead: el.querySelector('.lead'), card: el.querySelector('.card') };
+  });
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t * t * (3 - 2 * t);
+  const range = (p, r) => r ? ease(clamp((p - r[0]) / (r[1] - r[0]))) : 1;
+
+  document.documentElement.style.setProperty('--track-vh', CONFIG.trackVh);
+
+  /* ── reduced motion: one still frame, all text visible ── */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) { document.documentElement.classList.add('reduced'); return; }
+
+  /* ── pick scrub mode ── */
+  const params = new URLSearchParams(location.search);
+  const conn = navigator.connection || {};
+  const lowPower = matchMedia('(pointer: coarse)').matches || conn.saveData || (navigator.hardwareConcurrency || 8) <= 4;
+  let mode = params.get('mode') || (lowPower ? 'frames' : 'video');
+  if (params.has('lerp')) CONFIG.lerp = clamp(+params.get('lerp') || CONFIG.lerp, 0.01, 1);   // ?lerp=1 = no smoothing (testing)
+
+  /* ── video path ── */
+  let duration = 0;
+  function initVideo() {
+    vid.src = innerWidth < CONFIG.video.smallBelow ? CONFIG.video.srcSmall : CONFIG.video.src;
+    vid.addEventListener('loadedmetadata', () => { duration = vid.duration; }, { once: true });
+    vid.addEventListener('error', () => switchToFrames('video error'), { once: true });
+    vid.load();
+    // stutter detection
+    let t0 = 0; const samples = [];
+    vid.addEventListener('seeking', () => { t0 = performance.now(); });
+    vid.addEventListener('seeked', () => {
+      if (!t0) return;
+      samples.push(performance.now() - t0); t0 = 0;
+      if (samples.length > 12) samples.shift();
+      if (samples.length >= 8 && samples.reduce((a, b) => a + b) / samples.length > CONFIG.stutterMs) switchToFrames('slow seek');
+    });
+  }
+
+  /* ── canvas frame-sequence path ── */
+  const imgs = []; let framesReady = false;
+  const ctx = cvs.getContext('2d');
+  function initFrames() {
+    scene.classList.add('use-frames');
+    sizeCanvas();
+    const n = CONFIG.frames.count;
+    // load key beats first, then fill in, so scrubbing works before everything arrives
+    const order = []; for (let step = 16; step >= 1; step >>= 1) for (let i = 0; i < n; i += step) if (!order.includes(i)) order.push(i);
+    const portrait = innerWidth / innerHeight < 1;
+    order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.src = CONFIG.frames.path(i, portrait); imgs[i] = im; im.onload = () => { im.ok = true; if (i === 0) draw(lastFrame, true); }; });
+    framesReady = true;
+  }
+  function switchToFrames(why) {
+    if (mode === 'frames') return;
+    console.info('[qween-hero] switching to frame sequence:', why);
+    mode = 'frames'; vid.removeAttribute('src'); vid.load(); initFrames();
+  }
+  function sizeCanvas() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cvs.width = Math.round(scene.clientWidth * dpr); cvs.height = Math.round(scene.clientHeight * dpr);
+  }
+  let lastFrame = -1;
+  function draw(f, force) {
+    const n = CONFIG.frames.count;
+    let i = clamp(Math.round(f), 0, n - 1);
+    if (i === lastFrame && !force) return;
+    // nearest loaded frame
+    let im = imgs[i], d = 1;
+    while ((!im || !im.ok) && d < n) { im = imgs[i - d]?.ok ? imgs[i - d] : imgs[i + d]?.ok ? imgs[i + d] : null; d++; }
+    if (!im) return;
+    lastFrame = i;
+    const cw = cvs.width, ch = cvs.height, iw = im.naturalWidth, ih = im.naturalHeight;
+    const s = Math.max(cw / iw, ch / ih), w = iw * s, h = ih * s;
+    ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+
+  if (mode === 'frames') initFrames(); else initVideo();
+
+  /* ── scroll → p → everything ── */
+  let pTarget = 0, p = 0, first = true;
+  function measure() {
+    const r = track.getBoundingClientRect();
+    pTarget = clamp(-r.top / (r.height - innerHeight));
+  }
+
+  function apply(p) {
+    const B = CONFIG.beats;
+    for (const el of beatEls) {
+      const key = el.dataset.beat;
+      if (key === 'meta') continue;
+      const t = range(p, B[key]);
+      if (key === 'bio') {
+        const s = range(p, B.bioSharp);
+        el.style.opacity = (t * (0.3 + 0.7 * s)).toFixed(3);
+        el.style.filter = `blur(${(8 * (1 - s)).toFixed(2)}px)`;
+      } else {
+        el.style.opacity = t.toFixed(3);
+      }
+      el.style.transform = `translate3d(0,${(20 * (1 - t)).toFixed(2)}px,0)`;
+    }
+    marker.style.left = (p * 100).toFixed(2) + '%';
+    const vis = layoutHotspots(p * CONFIG.duration);
+    overlay.style.opacity = (1 - vis * (1 - CONFIG.dimTextDuringHotspot)).toFixed(3);
+
+    if (mode === 'frames') {
+      if (framesReady) draw(p * (CONFIG.frames.count - 1));
+    } else if (duration) {
+      const t = p * (duration - 0.04);
+      if (!vid.seeking && Math.abs(vid.currentTime - t) > 1 / 60) vid.currentTime = t;
+    }
+  }
+
+  // Map a point in the source frame (0–1) to scene pixels, matching object-fit: cover (centred).
+  function toScreen(x, y) {
+    const W = scene.clientWidth, H = scene.clientHeight, S = CONFIG.source;
+    const s = Math.max(W / S.w, H / S.h);
+    return [x * S.w * s + (W - S.w * s) / 2, y * S.h * s + (H - S.h * s) / 2];
+  }
+  // piecewise-linear position along a hotspot's [t, x, y] keyframes
+  function pathAt(path, t) {
+    if (t <= path[0][0]) return [path[0][1], path[0][2]];
+    for (let i = 1; i < path.length; i++) {
+      const [ta, xa, ya] = path[i - 1], [tb, xb, yb] = path[i];
+      if (t <= tb) { const k = (t - ta) / (tb - ta || 1); return [xa + (xb - xa) * k, ya + (yb - ya) * k]; }
+    }
+    const l = path[path.length - 1]; return [l[1], l[2]];
+  }
+  function layoutHotspots(t) {
+    const W = scene.clientWidth, H = scene.clientHeight, F = CONFIG.hotspotFade;
+    const pad = W < 760 ? 16 : 40, gap = W < 760 ? 34 : Math.round(clamp(W * 0.08, 80, 150));
+    let maxVis = 0;
+    for (const { h, el, lead, card } of hsEls) {
+      const [t0, t1] = h.t;
+      const v = t < t0 || t > t1 ? 0 : ease(Math.min(clamp((t - t0) / F), clamp((t1 - t) / F)));
+      if (v <= 0.001) { el.style.visibility = 'hidden'; el.style.opacity = 0; continue; }
+      maxVis = Math.max(maxVis, v);
+      const [dx, dy] = toScreen(...pathAt(h.path, t));
+      el.style.visibility = 'visible';
+      el.style.opacity = v.toFixed(3);
+      el.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+      // label placement: preferred side, flip if it doesn't fit, else stack above/below
+      const cw = card.offsetWidth, ch = card.offsetHeight;
+      const narrow = W < 760;               // phones: always use the band so the label never covers the piece
+      // desktop: card sits out at the left or right edge of the frame, joined to the dot by a leader line
+      const rightX = W - pad - 36 - cw, leftX = pad, minRun = 60;
+      const fitsR = rightX - dx > minRun, fitsL = dx - (leftX + cw) > minRun;
+      let side = narrow ? null : h.side === 'left' ? (fitsL ? 'left' : fitsR ? 'right' : null) : (fitsR ? 'right' : fitsL ? 'left' : null);
+      let cx, cy, ax, ay;                       // card offset from dot, and leader end
+      if (side) {
+        cx = (side === 'right' ? rightX : leftX) - dx;
+        cy = clamp(-ch / 2, pad - dy, H - pad - ch - dy);
+        ax = side === 'right' ? cx - 14 : cx + cw + 14; ay = cy + Math.min(ch / 2, 38);
+      } else {                                  // narrow screens: park the card in a band at the bottom (or top), clear of the piece
+        const bottomY = H - pad - ch - 28, topY = pad + 70;
+        const useBottom = dy < H * 0.55;
+        cx = pad - dx;
+        cy = (useBottom ? bottomY : topY) - dy;
+        ax = cx + 6; ay = useBottom ? cy - 12 : cy + ch + 12;
+      }
+      card.className = 'card ' + (side || 'right');
+      card.style.transform = `translate3d(${cx.toFixed(1)}px,${(cy + 8 * (1 - v)).toFixed(1)}px,0)`;
+      const a0 = Math.atan2(ay, ax), sx = Math.cos(a0) * 12, sy = Math.sin(a0) * 12;   // start just outside the dot
+      const len = Math.max(0, Math.hypot(ax - sx, ay - sy)), ang = Math.atan2(ay - sy, ax - sx);
+      lead.style.width = (len * v).toFixed(1) + 'px';
+      lead.style.transform = `translate3d(${sx}px,${sy}px,0) rotate(${ang}rad)`;
+    }
+    return maxVis;
+  }
+
+  function tickPost() {
+    // MENU tab turns cream over the dark story section
+    const hr = handoff.getBoundingClientRect();
+    const mid = innerHeight / 2;
+    menu.classList.toggle('on-dark', hr.top < mid && hr.bottom > mid);
+    // story reveals: mapped to position, so scrolling up reverses them
+    const vh = innerHeight;
+    for (const el of reveals) {
+      const r = el.getBoundingClientRect();
+      if (r.top > vh || r.bottom < 0) continue;
+      const t = ease(clamp((vh - r.top) / (vh * 0.45)));
+      el.style.opacity = t.toFixed(3);
+      el.style.transform = `translate3d(0,${(30 * (1 - t)).toFixed(1)}px,0)`;
+    }
+    for (const im of revealImgs) {
+      const r = im.parentElement.getBoundingClientRect();
+      if (r.top > vh || r.bottom < 0) continue;
+      const t = clamp((vh - r.top) / (vh + r.height));        // 0 entering → 1 leaving
+      im.style.transform = `scale(${(1.12 - 0.08 * t).toFixed(4)}) translate3d(0,${((0.5 - t) * 4).toFixed(2)}%,0)`;
+    }
+  }
+
+  function loop() {
+    measure();
+    p = first ? pTarget : p + (pTarget - p) * CONFIG.lerp;
+    if (Math.abs(pTarget - p) < 0.0004) p = pTarget;
+    first = false;
+    apply(p);
+    tickPost();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  addEventListener('resize', () => { if (mode === 'frames') { sizeCanvas(); draw(lastFrame, true); } });
+  reduce.addEventListener?.('change', () => location.reload());
+})();
+</script>
+</body>
+</html>

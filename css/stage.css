@@ -1,0 +1,320 @@
+/* MADE TO BE NOTICED — the persistent cinematic stage. Loaded after experience.css. */
+/* Brand type: Richmond Display (statements, names) + Avenir Next LT Pro (labels, controls), from QWEEN's font kit. */
+:root {
+  --oxblood: #4A0F1C;
+  --neon: #9B5CFF;
+  --coral: #E04A33;
+  --brand-sans: 'avenir-next-lt-pro', 'Avenir Next', 'Avenir', system-ui, sans-serif;
+  --brand-serif: 'richmond-display', 'Didot', Georgia, serif;
+}
+
+/* ── stack order on the stage ── */
+.stage { background: #000; }
+.stage > .film { z-index: 1; position: absolute; inset: auto; max-width: none; opacity: 0; will-change: transform, opacity; }
+.stage__shade { z-index: 2; }
+.film-isolate { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .25s linear;
+  background: radial-gradient(48% 52% at 50% 50%, transparent 30%, rgba(0, 0, 0, .55) 62%, rgba(0, 0, 0, .92) 100%); }
+.loop { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.backdrop { position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none; }
+.backdrop i { position: absolute; inset: 0; opacity: 0; }
+.backdrop[data-style="void"] .bd-void, .backdrop[data-style="studio"] .bd-studio { opacity: 1; }
+.bd-void { background:
+  radial-gradient(60% 60% at 50% 48%, rgba(74, 15, 28, .55), transparent 70%),
+  radial-gradient(30% 34% at 50% 46%, rgba(155, 92, 255, .14), transparent 70%),
+  #030104; }
+.bd-studio { background:
+  linear-gradient(to bottom, transparent 58%, rgba(205, 181, 138, .06) 64%, transparent 64.4%),
+  radial-gradient(70% 45% at 50% 70%, rgba(74, 15, 28, .45), transparent 70%),
+  radial-gradient(50% 50% at 50% 40%, rgba(42, 20, 48, .7), transparent 75%),
+  #050206; }
+.black-card { position: absolute; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; }
+.ty--behind { z-index: 7 !important; }
+.product-slot { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.product-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.product-fallback { position: absolute; inset: 10% 20%; z-index: 8; background: center / contain no-repeat; opacity: 0; pointer-events: none; }
+.fx-canvas { position: absolute; inset: 0; z-index: 9; width: 100%; height: 100%; pointer-events: none; }
+.ty { z-index: 10; }
+.stage .hotspots { z-index: 11; }
+.ensemble-hotspots { position: absolute; inset: 0; z-index: 11; pointer-events: none; }
+.stage__grain { z-index: 12; }
+.explore-piece { z-index: 13; }
+
+/* ── typography: every statement composed differently ── */
+.ty { position: absolute; pointer-events: none; visibility: hidden; color: var(--ivory); font-family: var(--brand-serif); font-weight: 300; text-transform: uppercase; }
+.ty .it, .ty--emerge .em-b, .ty--fill .wd:last-child, .ty--stack .ln:nth-child(2), .ty--scale-stack .ln:last-child, .ty--flash.ty--big { font-family: var(--brand-serif); font-style: italic; font-weight: 400; text-transform: none; }
+.ty.is-on { visibility: visible; }
+
+/* PARTY GIRL. — condensing out of the dark */
+.ty--emerge { left: 50%; top: 52%; transform: translate(-50%, -50%); display: grid; justify-items: center; white-space: nowrap; will-change: transform, opacity, filter; }
+.ty--emerge .em-a { font-weight: 300; font-size: clamp(64px, 15.5vw, 300px); line-height: .86; letter-spacing: var(--trk, .02em); padding-left: var(--trk, 0); mix-blend-mode: normal; }
+.ty--emerge .em-a .ch { display: inline-block; will-change: transform, opacity, filter; }
+.ty--emerge .em-b { font-size: clamp(48px, 9vw, 170px); line-height: .9; margin-top: -.2em; margin-left: 2.2em; color: var(--champagne); opacity: 0; text-shadow: 0 0 40px rgba(0, 0, 0, .35); }
+
+/* I AM — a typographic cut on black */
+.ty--card { left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 300; font-size: clamp(90px, 24vw, 460px); line-height: .8; letter-spacing: -.01em; white-space: nowrap; }
+
+/* THE OCCASION. — fills the frame over darkened macro */
+.ty--fill { left: 4vw; right: 4vw; top: 50%; transform: translateY(-50%); font-weight: 300; font-size: clamp(56px, 12.6vw, 240px); line-height: .84; letter-spacing: -.012em; }
+.ty--fill .wd { display: inline-block; }
+.ty--fill .wd:last-child { display: block; color: var(--champagne); font-size: .92em; margin-top: .02em; }
+
+/* MADE TO BE SEEN. — small and exact, beside the piece */
+.ty--caption { top: 50%; transform: translateY(-50%); font-family: var(--brand-sans); font-weight: 500; font-size: clamp(12px, 1.05vw, 17px); letter-spacing: .32em; display: grid; gap: .55em; }
+.ty--caption.ty--right { right: 9vw; text-align: left; }
+.ty--caption.ty--left { left: 9vw; }
+.ty--caption::before { content: ""; width: 56px; height: 1px; background: var(--champagne); transform: scaleX(var(--rule, 0)); transform-origin: left; margin-bottom: 1.2em; }
+.ty--caption .wd { display: block; }
+
+/* NO PLUS ONE. — hard-cut stack */
+.ty--stack { top: 50%; transform: translateY(-50%); display: grid; font-weight: 300; font-size: clamp(64px, 13vw, 250px); line-height: .8; letter-spacing: -.015em; }
+.ty--stack.ty--right { right: 5vw; text-align: right; }
+.ty--stack .ln { opacity: 0; }
+.ty--stack .ln:nth-child(2) { color: var(--champagne); font-size: .86em; line-height: .95; }
+
+/* ALL EYES ON ME. — crosses the frame behind the jewellery */
+.ty--travel { left: 0; right: 0; top: 50%; transform: translateY(-50%); overflow: visible; white-space: nowrap; font-weight: 300; font-size: clamp(90px, 21vw, 400px); line-height: 1; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1.2px rgba(243, 236, 227, .85); }
+.ty--travel .tr { display: inline-block; will-change: transform; }
+
+/* NEVER TOO MUCH. — settles as the camera pulls back */
+.ty--scale-stack { top: 50%; transform-origin: 0 50%; display: grid; font-weight: 300; font-size: clamp(58px, 10.5vw, 200px); line-height: .82; letter-spacing: -.012em; }
+.ty--scale-stack.ty--left { left: 5vw; top: 74%; }
+.ty--scale-stack .ln:last-child { color: var(--champagne); }
+
+/* I KNOW YOU'RE WATCHING. — beat flashes, mirrored */
+.ty--flash { left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; font-weight: 300; font-size: clamp(80px, 17vw, 330px); line-height: .8; white-space: nowrap; letter-spacing: -.01em; }
+.ty--flash .fl { grid-area: 1 / 1; }
+.ty--flash .fl--mirror { transform: scale(-1, 1) translateY(18%); color: transparent; -webkit-text-stroke: 1px rgba(243, 236, 227, .55); opacity: .7; }
+.ty--flash.ty--big { font-size: clamp(100px, 20vw, 380px); color: var(--champagne); }
+
+/* MADE TO BE NOTICED. — gathers behind the ensemble */
+.ty--settle { left: 0; right: 0; top: 11%; text-align: center; font-weight: 300; font-size: clamp(30px, 6.2vw, 120px); letter-spacing: .04em; white-space: nowrap; color: rgba(243, 236, 227, .9); }
+.ty--settle .ch { display: inline-block; opacity: 0; }
+.ty--settle .sw { display: inline-block; white-space: nowrap; }
+
+/* QWEEN · TAKE UP SPACE — the brand lockup + CTAs */
+.ty--brand { inset: 0; display: grid; place-content: center; justify-items: center; gap: clamp(18px, 3vh, 34px); text-transform: none; pointer-events: auto; }
+.br-mark { width: min(56vw, 640px); height: auto; }
+.br-tag { width: min(30vw, 320px); height: auto; margin-top: -1vh; }
+.br-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4vh; }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 30px; font: 500 11px/1 var(--brand-sans); letter-spacing: .28em; text-transform: uppercase; text-decoration: none; transition: background .4s, color .4s, border-color .4s; }
+.cta--solid { background: var(--ivory); color: #000; }
+.cta--solid:hover { background: var(--champagne); }
+.cta--line { border: 1px solid rgba(243, 236, 227, .55); color: var(--ivory); }
+.cta--line:hover { border-color: var(--ivory); }
+
+/* ── Explore piece: a quiet line, not a card ── */
+.explore-piece { position: absolute; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translate(-50%, 8px); display: inline-flex; align-items: baseline; gap: 14px;
+  padding: 10px 2px; border-bottom: 1px solid rgba(243, 236, 227, .45); opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), transform .5s var(--ease), visibility .5s; }
+.explore-piece.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.explore-piece .ep-k { font: 500 10px/1 var(--brand-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--champagne); }
+.explore-piece .ep-n { font: italic 400 21px/1 var(--brand-serif); color: var(--ivory); }
+.explore-piece { text-shadow: 0 1px 14px rgba(0, 0, 0, .85), 0 0 2px rgba(0, 0, 0, .6); }
+.explore-piece i { font-style: normal; font: 300 18px/1 var(--brand-sans); color: var(--ivory); transition: transform .4s var(--ease); }
+.explore-piece:hover i { transform: rotate(90deg); }
+.explore-piece:hover { border-color: var(--ivory); }
+
+/* hotspots on the stage keep the existing marker; ensemble labels stay visible once settled */
+.ensemble-hotspots .hs { pointer-events: auto; }
+.ensemble-hotspots .hs.is-on .hs__label { opacity: 1; transform: translate(0, -50%); }
+
+/* ── chrome: present at holds, out of the way while the film flows ── */
+.chrome, .progress { transition: opacity .7s var(--ease); }
+body.is-flowing:not(.is-film) .chrome, body.is-flowing .progress { opacity: 0; }
+body.is-flowing .chrome:hover, body.is-flowing .chrome:focus-within { opacity: 1; }
+body.is-film .chrome { opacity: .85; }
+.stage.is-energy ~ * .progress { opacity: 0; }
+.chrome__film { display: inline-flex; align-items: center; gap: 9px; font: 400 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; padding: 10px 0; }
+.chrome__film .ico { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+.chrome__film[aria-pressed="true"] .ico { width: 7px; height: 9px; border: 0; border-left: 2px solid currentColor; border-right: 2px solid currentColor; }
+.chrome__sound .txt { display: inline; }
+body:not(.intro-done):not(.is-static) .cue { opacity: 0; }
+body.is-holding .cue.is-gone { opacity: .7; }
+
+/* ── the Party Girl edit (real catalogue pieces) ── */
+.edit { margin: 0 auto clamp(120px, 14vw, 220px); max-width: 1400px; }
+.edit__head { text-align: center; margin-bottom: clamp(40px, 5vw, 70px); }
+.edit__head h3 { margin-top: 18px; font: 300 clamp(40px, 6vw, 104px)/.95 var(--brand-serif); text-transform: uppercase; letter-spacing: -.005em; }
+.edit__list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.edit__item { display: grid; gap: 8px; }
+.edit__stage { aspect-ratio: 4 / 5; display: grid; place-items: center; margin-bottom: 14px; overflow: hidden;
+  background: radial-gradient(60% 55% at 50% 45%, rgba(74, 15, 28, .55), transparent 70%), #060307; border: 1px solid rgba(243, 236, 227, .08); }
+.edit__stage img { width: 78%; height: 78%; object-fit: contain; transition: transform 1.2s var(--ease); filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6)); }
+.edit__stage:hover img { transform: scale(1.05) rotate(-2deg); }
+.edit__cat { font: 500 10px/1 var(--brand-sans); letter-spacing: .26em; text-transform: uppercase; color: var(--ivory-45); }
+.edit__name { font: 400 clamp(22px, 2vw, 30px)/1.1 var(--brand-serif); }
+.edit__price { color: var(--ivory-70); font-size: 14px; }
+.edit__ctas { display: flex; gap: 8px; margin-top: 8px; }
+.edit__ctas .btn { min-height: 42px; padding: 0 20px; }
+.seen-label { text-align: center; margin-bottom: clamp(40px, 5vw, 70px); }
+.shop__head h2 { font-family: var(--brand-serif); font-weight: 300; text-transform: uppercase; letter-spacing: -.005em; }
+.shop__head h2 span:last-child { font-family: var(--brand-serif); text-transform: none; font-weight: 400; color: var(--champagne); font-style: italic; }
+.look__copy h3 { font-family: var(--brand-serif); font-weight: 300; text-transform: uppercase; }
+
+/* static story uses the brand lockup too */
+.sc--finale .br-mark { width: min(70vw, 560px); }
+.sc__copy h2 { font-family: var(--brand-serif); font-style: normal; font-weight: 300; text-transform: uppercase; }
+
+@media (max-aspect-ratio: 1/1) {
+  .ty--emerge .em-a { font-size: 23vw; }
+  .ty--emerge .em-b { font-size: 19vw; }
+  .ty--card { font-size: 34vw; }
+  .ty--fill { font-size: 19vw; }
+  .ty--stack { font-size: 24vw; }
+  .ty--travel { font-size: 34vw; }
+  .ty--scale-stack { font-size: 17vw; }
+  .ty--scale-stack.ty--left { top: 80%; }
+  .ty--flash { font-size: 24vw; }
+  .ty--flash.ty--big { font-size: 30vw; }
+  .ty--settle { font-size: 10vw; top: 16%; white-space: normal; padding: 0 6vw; line-height: 1; }
+  .ensemble-hotspots .hs .hs__label { opacity: 0 !important; }
+}
+@media (max-width: 760px) {
+  .ty--caption { font-size: 11px; }
+  .ty--caption.ty--right { right: auto; left: 50%; top: 11%; bottom: auto; transform: translateX(-50%); text-align: center; justify-items: center; }
+  .ty--caption::before { transform-origin: center; }
+  .ty--stack.ty--right { right: 6vw; }
+  .ty--scale-stack.ty--left { left: 6vw; }
+  .ty--emerge .em-b { margin-left: .6em; }
+  .br-mark { width: 82vw; }
+  .br-tag { width: 52vw; }
+  .br-ctas { flex-direction: column; align-items: stretch; width: min(84vw, 340px); }
+  .edit__list { grid-template-columns: 1fr; }
+  .explore-piece { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .chrome__film .txt { display: none; }
+  .chrome__sound .txt { display: none; }
+}
+
+.is-static .chrome__film { display: none; }
+
+/* ════════════════════════════════════════════════════════════════
+   Disco Diva design language (qween.com/collection/disco-diva)
+   pure black · dot-matrix black shimmer · Richmond Display Light in
+   sentence case · Exmouth swash capitals · Avenir Next tracked labels ·
+   product tiles on black glitter with the name in small Richmond
+   ════════════════════════════════════════════════════════════════ */
+@font-face { font-family: 'exmouth'; src: url(../media/fonts/exmouth.woff2) format('woff2'); font-display: swap; }
+:root { --brand-script: 'exmouth', 'richmond-display', serif; }
+html, body { background: #000; }
+
+/* the shimmer */
+.shimmer { pointer-events: none; opacity: 0; transition: opacity .7s var(--ease); }
+.shimmer--stage { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; }
+.black-card { z-index: 6; }
+.shimmer--stage { z-index: 6; }
+.shimmer--page { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; }
+.after { background: transparent; }
+.after > * { position: relative; z-index: 1; }
+
+/* backdrops are pure black now — the shimmer carries the light */
+.bd-void { background: #000; }
+.bd-studio { background:
+  linear-gradient(to bottom, transparent 63%, rgba(255, 255, 255, .05) 63.2%, transparent 66%),
+  radial-gradient(60% 22% at 50% 72%, rgba(255, 255, 255, .05), transparent 70%), #000; }
+
+/* statements: Richmond Display Light, sentence case, swash capitals */
+.ty { text-transform: none; font-family: var(--brand-serif); font-weight: 300; letter-spacing: -.005em; }
+.ty .it, .ty--emerge .em-b, .ty--fill .wd:last-child, .ty--stack .ln:nth-child(2), .ty--scale-stack .ln:last-child, .ty--flash.ty--big {
+  font-style: normal; font-weight: 300; color: var(--ivory); }
+.cap { font-family: var(--brand-script); font-weight: 400; font-style: normal; font-size: 1.32em; line-height: 0; letter-spacing: 0;
+  display: inline-block; margin-right: -.03em; transform: translateY(.03em); }
+.ty--emerge .em-a { font-size: clamp(64px, 13vw, 250px); letter-spacing: var(--trk, 0); }
+.ty--emerge .em-b { font-size: clamp(64px, 13vw, 250px); margin: -.22em 0 0 1.4em; }
+.ty--card { font-size: clamp(90px, 19vw, 380px); }
+.ty--fill { font-size: clamp(56px, 11vw, 210px); line-height: .95; }
+.ty--fill .wd:last-child { font-size: 1em; }
+.ty--stack { font-size: clamp(64px, 11vw, 210px); line-height: .9; }
+.ty--travel { font-size: clamp(90px, 18vw, 340px); -webkit-text-stroke: 1px rgba(255, 255, 255, .8); }
+.ty--scale-stack { font-size: clamp(58px, 9vw, 170px); line-height: .9; }
+.ty--flash { font-size: clamp(80px, 15vw, 290px); }
+.ty--flash .fl--mirror .cap, .ty--travel .cap { -webkit-text-stroke: 0; }
+.ty--settle { font-size: clamp(34px, 6vw, 112px); letter-spacing: 0; }
+/* labels: Avenir Next, small, tracked uppercase */
+.ty--caption { font-family: var(--brand-sans); font-weight: 500; text-transform: uppercase; font-size: clamp(12px, .95vw, 14px); letter-spacing: .26em; }
+.ty--caption .wd { letter-spacing: inherit; }
+.ty--caption::before { background: rgba(255, 255, 255, .7); }
+.explore-piece { border-bottom-color: rgba(255, 255, 255, .5); }
+.explore-piece .ep-k { color: rgba(255, 255, 255, .7); font-size: 11px; letter-spacing: .26em; }
+.explore-piece .ep-n { font: 300 20px/1 var(--brand-serif); font-style: normal; }
+
+/* shop: Disco Diva tiles */
+.shop__head h2 { text-transform: none; font-family: var(--brand-serif); font-weight: 300; font-size: clamp(44px, 6vw, 96px); line-height: 1.05; }
+.shop__head h2 span:last-child { font-style: normal; font-weight: 300; color: var(--ivory); }
+.shop__head h2 .cap, .edit__head h3 .cap { font-weight: 400; }
+.shop__body { font-family: var(--brand-serif); font-weight: 300; font-size: 18px; color: #fff; }
+.eyebrow { font-family: var(--brand-sans); font-weight: 500; font-size: 12px; letter-spacing: .26em; color: rgba(255, 255, 255, .72); }
+.edit { max-width: none; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+.edit__head h3 { text-transform: none; font-weight: 300; font-size: clamp(40px, 5vw, 84px); }
+.edit__list { gap: 2px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.edit__item { position: relative; gap: 0; background: #000; padding-bottom: 22px; }
+.edit__stage { position: relative; aspect-ratio: 4 / 5; margin: 0; border: 0;
+  background: radial-gradient(70% 55% at 50% 52%, rgba(255, 255, 255, .06), transparent 70%), #050505; }
+.edit__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45;
+  background-image: radial-gradient(rgba(255, 255, 255, .5) .6px, transparent 1px); background-size: 7px 7px;
+  -webkit-mask-image: radial-gradient(80% 40% at 50% 78%, #000, transparent 75%); mask-image: radial-gradient(80% 40% at 50% 78%, #000, transparent 75%); }
+.edit__stage img { width: 74%; height: 74%; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .85)); }
+.edit__cat { position: absolute; left: 22px; top: 20px; color: rgba(255, 255, 255, .6); font-size: 10px; letter-spacing: .26em; }
+.edit__name { padding: 16px 22px 0; font: 300 20px/1.2 var(--brand-serif); }
+.edit__price { padding: 6px 22px 0; font: 500 11px/1 var(--brand-sans); letter-spacing: .04em; color: #fff; }
+.edit__ctas { padding: 12px 22px 0; }
+.edit__ctas .btn { min-height: 0; padding: 0 0 4px; background: none; color: #fff; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .5); font: 500 11px/1 var(--brand-sans); letter-spacing: .24em; margin-right: 18px; }
+.edit__ctas .btn:hover { border-color: #fff; }
+.look__copy h3 { text-transform: none; }
+.piece__name { font: 300 20px/1.15 var(--brand-serif); }
+.piece__cat { font-family: var(--brand-sans); }
+.foot__mark { font-family: var(--brand-serif); }
+
+@media (max-aspect-ratio: 1/1) {
+  .ty--emerge .em-a, .ty--emerge .em-b { font-size: 21vw; }
+  .ty--card { font-size: 30vw; }
+  .ty--fill { font-size: 17vw; }
+  .ty--stack { font-size: 16vw; }
+  .ty--stack.ty--right { right: 8vw; }
+  .ty--flash { font-size: 19vw; }
+}
+@media (max-width: 760px) {
+  .edit__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .edit__name { font-size: 17px; padding: 12px 14px 0; }
+  .edit__price, .edit__ctas { padding-left: 14px; padding-right: 14px; }
+  .edit__cat { left: 14px; top: 14px; }
+}
+
+/* ── held close-ups: cleaner focus treatment ── */
+/* a soft fall-off to black instead of a heavy vignette */
+.film-isolate { background:
+  radial-gradient(85% 70% at 50% 46%, transparent 42%, rgba(0, 0, 0, .28) 72%, rgba(0, 0, 0, .62) 100%),
+  linear-gradient(to top, rgba(0, 0, 0, .7), transparent 30%); }
+.hs__label { max-width: min(240px, 44vw); white-space: normal; }
+.hs__label b { font: 300 20px/1.1 var(--brand-serif); font-style: normal; }
+@media (max-width: 760px) { .stage .hotspots .hs .hs__label { display: none; } }
+
+/* Explore piece: one quiet line, bottom-left — label above, name + plus below */
+.explore-piece { left: var(--gutter); right: auto; bottom: calc(74px + env(safe-area-inset-bottom)); transform: translateY(8px);
+  display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 14px; row-gap: 8px; align-items: center;
+  max-width: calc(100vw - 2 * var(--gutter)); padding: 0; border: 0; text-align: left; }
+.explore-piece.is-on { transform: none; }
+.explore-piece .ep-k { grid-column: 1 / -1; font: 500 10px/1 var(--brand-sans); letter-spacing: .28em; color: rgba(255, 255, 255, .66); }
+.explore-piece .ep-n { grid-column: 1; font: 300 clamp(19px, 1.8vw, 26px)/1.1 var(--brand-serif); font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, .45); }
+.explore-piece i { grid-column: 2; width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; display: grid; place-items: center;
+  font: 300 16px/1 var(--brand-sans); font-style: normal; margin-bottom: 6px; }
+.explore-piece:hover .ep-n { border-bottom-color: #fff; }
+.explore-piece:hover i { border-color: #fff; transform: rotate(90deg); }
+@media (max-width: 760px) { .explore-piece { bottom: calc(62px + env(safe-area-inset-bottom)); } }
+
+/* chapter bar removed; a centred "Scroll" cue with its line stays while the film is on stage */
+.progress { display: none !important; }
+.cue { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(22px + env(safe-area-inset-bottom)); opacity: 0; }
+.cue span, .cue.is-gone span { display: block; }
+body.intro-done.is-holding .cue, body.intro-done.is-flowing .cue, body.intro-done.is-holding .cue.is-gone, body.intro-done.is-flowing .cue.is-gone { opacity: .85; }
+body:not(.is-holding):not(.is-flowing) .cue { opacity: 0; }
+
+/* the film is scroll-driven only; the soundtrack-clocked "Play film" is not offered */
+.chrome__film { display: none !important; }
+/* keep the explore link clear of the centred scroll cue */
+@media (max-width: 760px) { .explore-piece { bottom: calc(108px + env(safe-area-inset-bottom)); } }
+
+/* phones: no full-screen animated grain / blend layers — they cost frames while scrubbing */
+@media (pointer: coarse), (max-width: 760px) {
+  .stage__grain { display: none; }
+  .hs { backdrop-filter: none; }
+}

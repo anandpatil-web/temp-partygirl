@@ -1,0 +1,55 @@
+{
+  "_comment": "Narrative chapters. All times are in VIDEO seconds (original 52 s film). x/y are 0–1 of the viewport; align is left|center|right. size: display|xl|l|m. style: serif|serif-italic|sans. enter: rise|blur|fade. exit: fade|rise|blur. Edit visually at /editor.html.",
+  "chapters": [
+    {
+      "id": "ch01", "number": "01", "title": "Meet the Party Girl", "start": 1.62, "end": 6.56,
+      "lines": [
+        { "id": "ch01-a", "text": "Meet the\nParty Girl", "start": 1.62, "end": 2.9, "x": 0.06, "y": 0.62, "align": "left", "size": "display", "style": "serif", "color": "#F3ECE3", "enter": "blur", "exit": "rise" },
+        { "id": "ch01-b", "text": "“I’ve been called a Party Girl.”", "start": 3.1, "end": 4.7, "x": 0.06, "y": 0.78, "align": "left", "size": "l", "style": "serif-italic", "color": "#F3ECE3", "enter": "rise", "exit": "fade" },
+        { "id": "ch01-c", "text": "“Like it’s a diagnosis.”", "start": 4.8, "end": 6.5, "x": 0.94, "y": 0.80, "align": "right", "size": "l", "style": "serif-italic", "color": "#F3ECE3", "enter": "rise", "exit": "fade" }
+      ]
+    },
+    {
+      "id": "ch02", "number": "02", "title": "The Entrance", "start": 6.56, "end": 12.04,
+      "lines": [
+        { "id": "ch02-a", "text": "“They say I like\nto make an entrance.”", "start": 6.7, "end": 9.1, "x": 0.06, "y": 0.72, "align": "left", "size": "xl", "style": "serif-italic", "color": "#F3ECE3", "enter": "blur", "exit": "fade" },
+        { "id": "ch02-b", "text": "The party starts\nwhen I arrive.", "start": 9.3, "end": 10.25, "x": 0.94, "y": 0.70, "align": "right", "size": "xl", "style": "serif", "color": "#F3ECE3", "enter": "rise", "exit": "fade" }
+      ]
+    },
+    {
+      "id": "ch03", "number": "03", "title": "Her Independence", "start": 12.04, "end": 19.44,
+      "lines": [
+        { "id": "ch03-a", "text": "“A plus-one?”", "start": 12.6, "end": 13.5, "x": 0.06, "y": 0.22, "align": "left", "size": "xl", "style": "serif-italic", "color": "#F3ECE3", "enter": "rise", "exit": "fade" },
+        { "id": "ch03-b", "text": "Never needed one.", "start": 14.5, "end": 17.3, "x": 0.06, "y": 0.78, "align": "left", "size": "xl", "style": "serif", "color": "#F3ECE3", "enter": "blur", "exit": "fade" }
+      ]
+    },
+    {
+      "id": "ch04", "number": "04", "title": "Her Mystery", "start": 19.44, "end": 25.92,
+      "lines": [
+        { "id": "ch04-a", "text": "“Everyone thinks\nthey know me.”", "start": 19.6, "end": 22.5, "x": 0.06, "y": 0.74, "align": "left", "size": "xl", "style": "serif-italic", "color": "#F3ECE3", "enter": "blur", "exit": "fade" },
+        { "id": "ch04-b", "text": "Let them have\ntheir fantasies.", "start": 22.7, "end": 23.75, "x": 0.94, "y": 0.74, "align": "right", "size": "xl", "style": "serif", "color": "#F3ECE3", "enter": "rise", "exit": "fade" }
+      ]
+    },
+    {
+      "id": "ch05", "number": "05", "title": "Her Confidence", "start": 25.92, "end": 30.6,
+      "lines": [
+        { "id": "ch05-a", "text": "“While everyone else\nlikes to talk.”", "start": 26.0, "end": 28.0, "x": 0.06, "y": 0.74, "align": "left", "size": "xl", "style": "serif-italic", "color": "#F3ECE3", "enter": "blur", "exit": "fade" },
+        { "id": "ch05-b", "text": "I prefer to\nwalk the talk.", "start": 28.1, "end": 29.75, "x": 0.94, "y": 0.74, "align": "right", "size": "xl", "style": "serif", "color": "#F3ECE3", "enter": "rise", "exit": "fade" }
+      ]
+    },
+    {
+      "id": "ch06", "number": "06", "title": "In Her Element", "start": 30.6, "end": 39.28,
+      "lines": [
+        { "id": "ch06-a", "text": "Dance like no one’s watching?", "start": 33.95, "end": 36.2, "x": 0.06, "y": 0.84, "align": "left", "size": "l", "style": "serif-italic", "color": "#F3ECE3", "enter": "fade", "exit": "fade" },
+        { "id": "ch06-b", "text": "I dance knowing\neveryone’s watching.", "start": 36.4, "end": 39.1, "x": 0.94, "y": 0.78, "align": "right", "size": "xl", "style": "serif", "color": "#F3ECE3", "enter": "blur", "exit": "fade" }
+      ]
+    },
+    {
+      "id": "ch07", "number": "07", "title": "The Night Continues", "start": 39.28, "end": 48.9,
+      "lines": [
+        { "id": "ch07-a", "text": "“Just when you think\nthe night’s begun…”", "start": 39.4, "end": 42.0, "x": 0.06, "y": 0.74, "align": "left", "size": "xl", "style": "serif-italic", "color": "#F3ECE3", "enter": "blur", "exit": "fade" },
+        { "id": "ch07-b", "text": "I’m already onto\nthe next one.", "start": 44.5, "end": 46.9, "x": 0.94, "y": 0.74, "align": "right", "size": "xl", "style": "serif", "color": "#F3ECE3", "enter": "rise", "exit": "fade" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QWEEN — Made to be Noticed</title>
+<meta name="description" content="Made to be noticed. The Party Girl, and the jewellery that performs with her.">
+<meta name="theme-color" content="#07050A">
+<!-- QWEEN brand fonts (the same Adobe Fonts kit qween.com uses): Richmond Display + Avenir Next LT Pro -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/nnl5epd.css">
+<link rel="preload" as="image" href="media/scenes/s1.webp">
+<link rel="stylesheet" href="css/experience.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/party.css">
+<link rel="stylesheet" href="css/sheet.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<a class="skip" href="#shop">Skip the film and shop her look</a>
+
+<div class="loader" role="status" aria-live="polite">
+  <p class="loader__mark">QWEEN</p>
+  <p class="loader__title">Made to be noticed</p>
+  <i class="loader__bar" aria-hidden="true"></i>
+  <span class="sr-only">Loading the film</span>
+</div>
+
+<main id="top">
+  <section class="film" aria-label="Made to be noticed — the Party Girl, a scroll-driven campaign film">
+    <div class="stage">
+      <div class="stage__shade" aria-hidden="true"></div>
+      <div class="stage__grain" aria-hidden="true"></div>
+    </div>
+  </section>
+  <div class="after"></div>
+</main>
+
+<noscript><p class="noscript">This experience needs JavaScript. <a href="#shop">Shop the Party Girl edit</a>.</p></noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module">
+  import { mountPersonaExperience } from './js/PersonaExperience.js';
+  mountPersonaExperience({ slug: 'party-girl' }).catch((err) => {
+    console.error(err);
+    document.querySelector('.loader')?.classList.add('is-done');
+  });
+</script>
+</body>
+</html>
